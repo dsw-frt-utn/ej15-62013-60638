@@ -20,7 +20,31 @@ public class PersistenceInMemory : IPersistence
     {
         LoadSpecialities();
     }
-    
+
+    public Speciality? GetSpecialityById(Guid id)
+    {
+        return _specialities.SingleOrDefault(e => e.Id == id);
+    }
+
+    public void SaveDoctor(Doctor doctor)
+    {
+        _doctors.Add(doctor);
+    }
+
+    public IEnumerable<Doctor> GetActiveDoctors()
+    {
+        return _doctors.Where(d => d.IsActive);
+    }
+
+    public Doctor? GetDoctorById(Guid id)
+    {
+        return _doctors.SingleOrDefault(d => d.Id == id);
+    }
+
+    public void DeactivateDoctor(Doctor doctor)
+    {
+        doctor.Deactivate();
+    }
     private void LoadSpecialities()
     {
         try
