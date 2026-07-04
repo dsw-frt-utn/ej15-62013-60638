@@ -1,6 +1,8 @@
 using Dsw2026Ej15.Domain.Interface;
+using Dsw2026Ej15.Data;
 using Dsw2026Ej15.Data.Sources;
 using Dsw2026Ej15.Api.Middleware;
+using Microsoft.EntityFrameworkCore;
 
 namespace Dsw2026Ej15.Api
 {
@@ -10,12 +12,17 @@ namespace Dsw2026Ej15.Api
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            var connectionString = @"Data Source=(localdb)\MSSQLLocalDB;Database=Dsw2026Ej15;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=True";
+
+            builder.Services.AddDbContext<Dsw2026Ej15DBContext>(options =>
+                options.UseSqlServer(connectionString));
+
             builder.Services.AddControllers();
 
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            builder.Services.AddSingleton<IPersistence, PersistenceInMemory>();
+            builder.Services.AddScoped<IPersistence, PersistenceEF>();
 
             builder.Services.AddHealthChecks();
 
