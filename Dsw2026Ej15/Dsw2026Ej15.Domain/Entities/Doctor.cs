@@ -13,6 +13,12 @@ namespace Dsw2026Ej15.Domain.Entities
         public bool IsActive { get;private set; }
         public Speciality? Speciality { get; private set; }
 
+#pragma warning disable CS8618
+        private Doctor()
+        {
+        }
+#pragma warning restore CS8618
+
         public Doctor(string name, string licenseNumber, Speciality speciality, Guid? id = null) : base(id)
         {
             Name = name;
